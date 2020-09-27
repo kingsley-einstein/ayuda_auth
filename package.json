@@ -1,0 +1,52 @@
+{
+  "name": "ayuda-auth-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "babel src -d dist",
+    "test": "nyc mocha src/tests/*.test.js --require @babel/register --require @babel/polyfill -R spec --timeout 50000 --exit",
+    "clean:build": "npm run clean && npm run build",
+    "start:local": "export NODE_ENV=development && nodemon --exec babel-node src/index",
+    "start:production": "npm run clean:build && cross-env NODE_ENV=production node dist/index",
+    "start:windows": "set NODE_ENV=development&& nodemon --exec babel-node src/index",
+    "preinstall": "node indexe.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloud-config-client": "^1.5.2",
+    "cross-env": "^7.0.2",
+    "eureka-js-client": "^4.5.0",
+    "express": "^4.17.1",
+    "jsonwebtoken": "^8.5.1",
+    "morgan": "^1.10.0",
+    "pg": "^8.3.0",
+    "pg-hstore": "^2.3.3",
+    "rimraf": "^3.0.2",
+    "sequelize": "^6.3.3",
+    "uuid": "^7.0.2"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.8.4",
+    "@babel/core": "^7.9.0",
+    "@babel/node": "^7.8.7",
+    "@babel/plugin-proposal-class-properties": "^7.8.3",
+    "@babel/plugin-transform-runtime": "^7.9.0",
+    "@babel/polyfill": "^7.8.7",
+    "@babel/preset-env": "^7.9.0",
+    "@babel/register": "^7.9.0",
+    "@babel/runtime": "^7.9.2",
+    "babel-eslint": "^10.1.0",
+    "chai": "^4.2.0",
+    "coveralls": "^3.0.11",
+    "dotenv": "^8.2.0",
+    "eslint-config-airbnb-base": "^14.1.0",
+    "eslint-plugin-import": "^2.20.2",
+    "mocha": "^7.1.1",
+    "nyc": "^15.0.0"
+  }
+}
